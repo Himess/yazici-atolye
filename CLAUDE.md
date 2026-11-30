@@ -1208,3 +1208,7 @@ M  src/app/urun/[id]/page.tsx
 
 - Ürün detayındaki commit edilmemiş değişiklik: fiyat gizliyken `Fiyat ve Detay İçin Sor`, tek `Ürün Danışmanına Sor` WhatsApp akışı; e-posta/ikinci WhatsApp/stok satırı kaldırılmış durumda.
 - `tmp/` ve `.env*` hiçbir zaman commit edilmeyecek.
+
+## 2026-11-30 – Harman ana sayfa
+
+Yeni tasarımın hero, ürün şeritleri ve kategori kutuları orijinal sticky koleksiyon, güven, yorum, SSS, atölye ve Instagram bölümleriyle birleşti. Görsel yönetimi, 375 px kontrolleri ve Claude için kalan iki kategori çekimi docs/yeni-tasarim/CODEX_NOTLAR.md içinde.

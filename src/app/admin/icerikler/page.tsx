@@ -95,6 +95,8 @@ const pageLabels: Record<string, string> = {
   hakkimizda: "Hakkımızda",
 };
 
+const categorySections = ["kategori_1", "kategori_2", "kategori_3", "kategori_4"];
+
 export default function AdminContentPage() {
   const [contents, setContents] = useState<PageContent[]>([]);
   const [loading, setLoading] = useState(true);
@@ -115,7 +117,7 @@ export default function AdminContentPage() {
       setContents(data);
 
       // Auto-expand all sections
-      const sections = new Set<string>();
+      const sections = new Set(categorySections.map((section) => `anasayfa:${section}`));
       data.forEach((c: PageContent) => sections.add(`${c.page}:${c.section}`));
       setExpandedSections(sections);
     } catch (err: unknown) {
@@ -248,6 +250,9 @@ export default function AdminContentPage() {
     acc[c.page][c.section].push(c);
     return acc;
   }, {});
+
+  grouped.anasayfa ??= {};
+  for (const section of categorySections) grouped.anasayfa[section] ??= [];
 
   // Sort items within each section by order
   Object.values(grouped).forEach((sections) => {
@@ -457,6 +462,29 @@ export default function AdminContentPage() {
                     {/* Section Items */}
                     {isExpanded && (
                       <div className="px-6 pb-4 space-y-3">
+                        {page === "anasayfa" && categorySections.includes(section) &&
+                          !items.some((item) => item.key === "image") && (
+                            <ImageUploader
+                              folder="icerikler"
+                              label="Kategori görseli yükle"
+                              aspectRatio="aspect-video"
+                              onChange={async (value) => {
+                                try {
+                                  const res = await fetch("/api/admin/content", {
+                                    method: "POST",
+                                    headers: { "Content-Type": "application/json" },
+                                    body: JSON.stringify({ page, section, key: "image", type: "image", value }),
+                                  });
+                                  if (!res.ok) throw new Error("Kategori görseli kaydedilemedi");
+                                  const created = await res.json();
+                                  setContents((prev) => [...prev, created]);
+                                } catch (err) {
+                                  alert(err instanceof Error ? err.message : "Kaydetme başarısız");
+                                  await fetchContents();
+                                }
+                              }}
+                            />
+                          )}
                         {items.map((content) => (
                           <div
                             key={content.id}

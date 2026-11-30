@@ -57,7 +57,7 @@ async function main() {
     ['kategori_4','kupe-3','Küpeler & Bileklikler','{adet} model','/urunler?kategori=kupe'],
   ];
   for (const [section,slug,title,subtitle,buttonUrl] of categories) dynamic.push(
-    {section,key:'image',value:await productImage(slug),type:'image'}, {section,key:'title',value:title,type:'text'},
+    {section,key:'image',value:['kategori_2','kategori_3'].includes(section) ? '' : await productImage(slug),type:'image'}, {section,key:'title',value:title,type:'text'},
     {section,key:'subtitle',value:subtitle,type:'text'}, {section,key:'buttonText',value:'Şimdi incele',type:'text'}, {section,key:'buttonUrl',value:buttonUrl,type:'url'}
   );
   const featured = [

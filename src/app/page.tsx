@@ -94,6 +94,7 @@ export default function Home() {
     {
       key: "kategori_2",
       slug: "dorika-necklace-",
+      cover: "/images/kategori-kolyeler.webp",
       count: products.filter((p) => p.category === "kolye").length,
       title: "Kolyeler",
       subtitle: "{adet} model · ince zincirde tek taş",
@@ -102,6 +103,7 @@ export default function Home() {
     {
       key: "kategori_3",
       slug: "platin-alyans",
+      cover: "/images/kategori-alyanslar.webp",
       count: products.filter(isBand).length,
       title: "Alyanslar",
       subtitle: "{adet} model · kadın ve erkek",
@@ -180,7 +182,7 @@ export default function Home() {
               buttonText: "Şimdi incele",
               ...content[c.key],
             }}
-            fallbackImage={image(c.slug)}
+            fallbackImage={c.cover || image(c.slug)}
             count={c.count}
           />
         ))}

@@ -15,3 +15,7 @@ Duyuru, header, hero ve Yeni Gelenler şeridini dört kategori kutusu izliyor. K
 - `npm run lint` 0 hata ve 9 uyarıyla tamamlandı. `npm run build` başarılı. İlk denemede ağ kısıtı Google Fonts indirmesini engelledi. Ağ erişimli derleme 53 statik sayfayı üretti. Mevcut `/api/prices` dinamik rota mesajı derlemeyi engellemedi.
 - Yerel üretim derlemesi Chrome'da canlı sitenin herkese açık API yanıtlarıyla kontrol edildi. 375 px genişlikte bölüm sırası, yatay sayfa taşması, dört kutunun tek sütuna geçişi, Yeni Gelenler şeridi, sticky davranışı, yorum kaydırması ve SSS açma/kapama kontrol edildi. Ürün sayıları sırasıyla 12, 4 ve 4 idi. Beş yorumun ortalaması 4,80 çıktı. 1440 px genişlikte kategori düzeni 2×2 idi.
 - Tarayıcı testinde Slider ile Kategori Kutusu 1 ve 3 için farklı görsel yanıtları verildi. Masaüstü/mobil hero ve iki kategori görseli beklendiği gibi değişti. Canlı admin panelinden dosya yüklenmedi.
+
+## Yayın durumu
+
+Uygulama commit'i `6f37d6c`, GitHub'da `yeni-tasarim` dalına gönderildi. İzole çalışma kopyasındaki `main` dalına fast-forward merge tamamlandı. Otomatik onay denetimi, üretim dağıtımını tetikleyen `git push origin main` işlemi için ayrı kullanıcı onayı istedi ve komutu engelledi. Canlı yayın ve alan adında son doğrulama bu onayı bekliyor.

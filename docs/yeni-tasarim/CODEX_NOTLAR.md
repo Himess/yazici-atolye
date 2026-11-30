@@ -18,4 +18,6 @@ Duyuru, header, hero ve Yeni Gelenler şeridini dört kategori kutusu izliyor. K
 
 ## Yayın durumu
 
-Uygulama commit'i `6f37d6c`, GitHub'da `yeni-tasarim` dalına gönderildi. İzole çalışma kopyasındaki `main` dalına fast-forward merge tamamlandı. Otomatik onay denetimi, üretim dağıtımını tetikleyen `git push origin main` işlemi için ayrı kullanıcı onayı istedi ve komutu engelledi. Canlı yayın ve alan adında son doğrulama bu onayı bekliyor.
+Kullanıcının yayın onayıyla `main` dalı, uygulama değişikliği `6f37d6c` ve devir notunu içeren `05391c3` commit'ine ilerletildi. Vercel bu commit'in üretim dağıtımını tamamladı. [Canlı ana sayfa](https://favianjewellery.com/) HTTP 200 döndü.
+
+Canlı sitede Chrome ile 375 px genişlikte bölüm sırası, Slider'dan gelen hero, dört kategori görseli, Yeni Gelenler şeridinin kaydırılması, kolye görselinin kaydırma sırasında sabit kalması, yorumların kaydırılması ve SSS açma/kapama doğrulandı. Şeritlerde 12 yeni ürün, 4 yüzük ve 4 alyans vardı. Beş yorumun ortalaması 4,80 idi. 1440 px genişlikte kategori kutuları 2×2 dizildi. Claude için kalan iş, Yüzükler ve Alyanslar için özel çekimleri yüklemek.
